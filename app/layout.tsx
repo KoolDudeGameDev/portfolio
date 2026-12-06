@@ -1,8 +1,25 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Fraunces } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { asset, SITE_ORIGIN } from "@/lib/site";
+import { asset, SITE_ORIGIN, site } from "@/lib/site";
 import "./globals.css";
+
+// Google Search Console verification. Paste the token from Search Console into
+// NEXT_PUBLIC_GSC_VERIFICATION (repo/Vercel/Pages env); empty = no tag emitted.
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "";
+
+// Person schema so Google can show Kyle as a person (knowledge panel, rich
+// results), not just an unlabelled page. Absolute URLs via SITE_ORIGIN + asset.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: `${SITE_ORIGIN}${asset("/")}`,
+  image: `${SITE_ORIGIN}${asset("/assets/og.png")}`,
+  address: { "@type": "PostalAddress", addressLocality: "Cebu", addressCountry: "PH" },
+  sameAs: [site.socials.github, site.socials.linkedin, site.socials.facebook],
+};
 
 // A grotesque with drawn personality rather than a neutral UI face — on a
 // palette with no color, the type carries the design, and it has to stand
@@ -44,6 +61,9 @@ export const metadata: Metadata = {
   // Absolute URLs are required by link scrapers; without metadataBase the share
   // card resolves to a relative path and no preview renders at all.
   metadataBase: new URL(SITE_ORIGIN),
+  // Self-referencing canonical for the home page so Google settles on one URL.
+  alternates: { canonical: asset("/") },
+  ...(gscVerification ? { verification: { google: gscVerification } } : {}),
   openGraph: {
     title: "Kyle Gregory Ibo — Full-Stack & Automations Developer",
     description:
@@ -77,6 +97,12 @@ export default function RootLayout({
       <body
         className={`${instrumentSans.variable} ${fraunces.variable} antialiased`}
       >
+        {/* Person structured data. Static JSON from build-time constants, so
+            dangerouslySetInnerHTML carries no user input. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {/* One fixed radial lift behind the whole page. Painted once, never
             animated, ignores pointers. */}
         <div aria-hidden className="veil" />
