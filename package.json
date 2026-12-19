@@ -13,6 +13,7 @@
     "workflow": "node scripts/render-workflow.mjs",
     "shots": "node scripts/optimize-shots.mjs",
     "showcase": "node scripts/showcase-images.mjs",
+    "og": "node scripts/og-images.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "resume:preview": "python scripts/render-resume-preview.py"

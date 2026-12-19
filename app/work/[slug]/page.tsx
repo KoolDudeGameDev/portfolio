@@ -23,7 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // metadataBase is the origin only, so the base path has to be in every URL here.
   const url = asset(`/work/${slug}/`);
   // A page-level openGraph replaces the layout's whole object, so the share image is repeated.
-  const og = { url: asset("/assets/og.png"), width: 1200, height: 630, alt: "Kyle Gregory Ibo — Full-Stack & Automations Developer" };
+  // Each case study shares its own screen (JPEGs from `npm run og`); the site banner is the fallback.
+  const og = item.image
+    ? { url: asset(`/assets/og/${slug}.jpg`), width: 1200, height: 630, alt: item.title }
+    : { url: asset("/assets/og.png"), width: 1200, height: 630, alt: "Kyle Gregory Ibo — Full-Stack & Automations Developer" };
   return {
     title,
     description: item.value,
