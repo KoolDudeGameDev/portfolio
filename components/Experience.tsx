@@ -13,15 +13,23 @@ export function Experience() {
           titleItalic="systems delivered."
         />
 
-        {/* `.exp-track` draws the line the three dots sit on as you arrive. */}
-        <ol className="exp-track relative grid gap-10 lg:grid-cols-[1.1fr_1.2fr_0.9fr] lg:gap-[clamp(1.25rem,3vw,2.5rem)]">
+        {/* `.exp-track` draws the line the three dots sit on as you arrive. On
+            desktop the grid fills by column: a `stacked` entry sits under the
+            one before it, and every other entry spans both rows. */}
+        <ol className="exp-track relative grid gap-10 lg:grid-flow-col lg:grid-cols-[1.1fr_1.2fr_0.9fr] lg:grid-rows-[auto_1fr] lg:gap-[clamp(1.25rem,3vw,2.5rem)]">
           {experience.map((item, i) => (
             <li
               key={`${item.org}-${item.role}`}
-              className="reveal relative lg:pt-[clamp(0.75rem,2.2svh,1.25rem)]"
+              className={`reveal relative ${
+                item.stacked
+                  ? ""
+                  : `lg:pt-[clamp(0.75rem,2.2svh,1.25rem)] ${experience[i + 1]?.stacked ? "" : "lg:row-span-2"}`
+              }`}
               style={{ "--i": i } as CSSProperties}
             >
-              <span className="absolute -top-[5px] left-0 hidden h-[11px] w-[11px] rounded-full border-2 border-bg bg-accent lg:block" />
+              {!item.stacked && (
+                <span className="absolute -top-[5px] left-0 hidden h-[11px] w-[11px] rounded-full border-2 border-bg bg-accent lg:block" />
+              )}
               <span className="font-mono text-xs uppercase tracking-wide text-accent">
                 {item.period}
               </span>
@@ -30,10 +38,12 @@ export function Experience() {
                 {item.org} · {item.location}
               </p>
               <ul className="mt-[clamp(0.375rem,1.3svh,0.75rem)] space-y-[clamp(0.2rem,0.8svh,0.5rem)]">
-                {item.highlights.map((highlight) => (
+                {item.highlights.map((highlight, n) => (
                   <li
                     key={highlight}
-                    className="flex gap-2.5 text-[13px] leading-[1.45] text-muted"
+                    className={`flex gap-2.5 text-[13px] leading-[1.45] text-muted ${
+                      n >= (item.shortScreenCount ?? Infinity) ? "fit-hide" : ""
+                    }`}
                   >
                     <span className="mt-[0.5em] h-1 w-1 shrink-0 rounded-full bg-fg" />
                     {highlight}

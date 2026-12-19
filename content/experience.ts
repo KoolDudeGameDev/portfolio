@@ -8,21 +8,44 @@ export type ExperienceItem = {
    * through that": see the claim rules in CLAUDE.md before adding one.
    */
   highlights: string[];
+  /**
+   * On desktop, sit under the entry before it in the same column, so the
+   * section keeps three columns and still fits one screen.
+   */
+  stacked?: boolean;
+  /**
+   * On short laptops (the site's `fit-hide` rule), show only this many
+   * highlights. The rest stay in the page for search engines and phones.
+   */
+  shortScreenCount?: number;
 };
 
 export const experience: ExperienceItem[] = [
   {
     period: "Jun 2026 — Present",
-    role: "Freelance Software Engineer (Agency & Contract)",
+    role: "Freelance Software Engineer (Contract)",
     org: "Confidential clients",
-    location: "Australia, Philippines, International",
+    location: "Australia, Philippines",
+    shortScreenCount: 1,
     highlights: [
-      "Took over a half-built ecommerce affiliate platform as its only engineer, and cleaned up the codebase before extending it.",
-      "Built its commission and payout features, with tracking per order, refund handling and encrypted bank details.",
-      "Maintain its automation workflows and database, and handle issues, fixes and security improvements.",
-      "Closed a security gap in the live database and added a daily end-to-end health check.",
       "Build internal tools and job-market scrapers for finance and brokerage clients in Australia.",
       "Published open-source n8n workflows, including a RAG-based Gmail assistant that drafts replies from a company's own documents.",
+    ],
+  },
+  {
+    // The agency and its client stay unnamed, and so does the country: naming the
+    // agency points at its single client. See the client-confidentiality rules.
+    period: "Jun 2026 — Sep 2026",
+    role: "Software & Automation Engineer (Agency Contract)",
+    org: "Confidential software agency",
+    location: "Remote",
+    stacked: true,
+    shortScreenCount: 3,
+    highlights: [
+      "Took over a half-built ecommerce affiliate platform as its only engineer, and cleaned up the codebase before extending it.",
+      "Built its commission and payout system, with tracking per order, refund handling and encrypted bank details.",
+      "Closed a security gap in the live database and added a daily end-to-end health check.",
+      "Kept its automation workflows and database running, and handed the system over with full documentation.",
     ],
   },
   {
