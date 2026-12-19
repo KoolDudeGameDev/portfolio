@@ -8,17 +8,43 @@ import "./globals.css";
 // NEXT_PUBLIC_GSC_VERIFICATION (repo/Vercel/Pages env); empty = no tag emitted.
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "";
 
-// Person schema so Google can show Kyle as a person (knowledge panel, rich
-// results), not just an unlabelled page. Absolute URLs via SITE_ORIGIN + asset.
+// ProfilePage + Person so Google and AI answer engines read this page as being
+// about Kyle. The description is the identity line used on LinkedIn and GitHub
+// too: keep them word for word alike. Absolute URLs via SITE_ORIGIN + asset.
+const home = `${SITE_ORIGIN}${asset("/")}`;
 const personJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: `${SITE_ORIGIN}${asset("/")}`,
-  image: `${SITE_ORIGIN}${asset("/assets/og.png")}`,
-  address: { "@type": "PostalAddress", addressLocality: "Cebu", addressCountry: "PH" },
-  sameAs: [site.socials.github, site.socials.linkedin, site.socials.facebook],
+  "@type": "ProfilePage",
+  url: home,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${home}#person`,
+    name: site.name,
+    alternateName: ["Kyle Ibo", "KoolDudeGameDev"],
+    jobTitle: site.role,
+    description:
+      "Kyle Gregory Ibo is a full-stack and automations developer based in Cebu, Philippines. He builds custom CRMs, web apps and workflow automation with Next.js, TypeScript, Supabase, n8n and GoHighLevel, for clients in Australia, the Philippines and abroad.",
+    url: home,
+    // A photo of the person, not the share banner: that is what a profile
+    // result or knowledge panel shows.
+    image: `${SITE_ORIGIN}${asset("/assets/photo.webp")}`,
+    email: `mailto:${site.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Cebu", addressCountry: "PH" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Cebu Technological University" },
+    knowsAbout: [
+      "Full-stack development",
+      "Workflow automation",
+      "Systems integration",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "n8n",
+      "GoHighLevel",
+      "Speech recognition",
+    ],
+    sameAs: [site.socials.github, site.socials.linkedin, site.socials.facebook],
+  },
 };
 
 // A grotesque with drawn personality rather than a neutral UI face — on a
