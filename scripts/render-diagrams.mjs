@@ -33,10 +33,7 @@ const outDir = path.resolve(import.meta.dirname, "../public/assets");
  */
 const OUTPUT_NAME = {
   "broker-routing": "workflow-broker-routing",
-  "commission-engine": "workflow-commission-engine",
-  "messaging-engine": "workflow-messaging-engine",
   "qr-capture": "workflow-qr-capture",
-  "sales-attribution": "workflow-sales-attribution",
   "stage-sync": "workflow-stage-sync",
   "whatsapp-otp": "whatsapp-otp-login",
   "idempotent-intake": "workflow-idempotent-intake",
