@@ -57,15 +57,14 @@ export const experience: ExperienceItem[] = [
   },
   {
     period: "Jun 2025 — Present",
-    role: "AI Engineer (Speech Recognition)",
+    role: "AI Engineer (Speech & Voice AI)",
     org: "Cebuano Speech AI",
     location: "Cebu, Philippines",
     shortScreenCount: 2,
     highlights: [
       "Trained a Cebuano speech recognition model that reaches a 4.15% word error rate and a 1.16% character error rate on 552 held-out samples, using beam search alone.",
-      "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling and correcting them.",
-      "Wrote a conference paper on the results.",
-      "Now developing a Cebuano AI voice agent on this model, combining voice detection, a speaker gate, speech recognition and an LLM.",
+      "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling them, and wrote a conference paper on the results.",
+      "Now building voice AI agents: a Cebuano voice agent on this model, and a phone agent that answers business calls and updates GoHighLevel.",
     ],
   },
 ];
