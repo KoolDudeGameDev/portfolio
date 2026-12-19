@@ -36,6 +36,8 @@ jobs:
           # are public by definition, and a masked secret only makes the build
           # log harder to read).
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_KEY }}
+          # Google Search Console's HTML-tag token. Empty = no tag, as before.
+          NEXT_PUBLIC_GSC_VERIFICATION: ${{ vars.NEXT_PUBLIC_GSC_VERIFICATION }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
