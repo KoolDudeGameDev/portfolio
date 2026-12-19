@@ -57,7 +57,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     period: "Jun 2025 — Present",
-    role: "AI Engineer (Speech & Voice AI)",
+    role: "AI Engineer (Speech Recognition & Voice AI)",
     org: "Cebuano Speech AI",
     location: "Cebu, Philippines",
     shortScreenCount: 2,
