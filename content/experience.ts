@@ -9,11 +9,6 @@ export type ExperienceItem = {
    */
   highlights: string[];
   /**
-   * On desktop, sit under the entry before it in the same column, so the
-   * section keeps three columns and still fits one screen.
-   */
-  stacked?: boolean;
-  /**
    * On short laptops (the site's `fit-hide` rule), show only this many
    * highlights. The rest stay in the page for search engines and phones.
    */
@@ -26,7 +21,6 @@ export const experience: ExperienceItem[] = [
     role: "Freelance Software Engineer (Contract)",
     org: "Confidential clients",
     location: "Australia, Philippines",
-    shortScreenCount: 1,
     highlights: [
       "Build internal tools and job-market scrapers for finance and brokerage clients in Australia.",
       "Published open-source n8n workflows, including a RAG-based Gmail assistant that drafts replies from a company's own documents.",
@@ -39,13 +33,11 @@ export const experience: ExperienceItem[] = [
     role: "Software & Automation Engineer (Agency Contract)",
     org: "Confidential software agency",
     location: "Remote",
-    stacked: true,
-    shortScreenCount: 3,
     highlights: [
       "Took over a half-built ecommerce affiliate platform as its only engineer, and cleaned up the codebase before extending it.",
       "Built its commission and payout system, with tracking per order, refund handling and encrypted bank details.",
       "Closed a security gap in the live database and added a daily end-to-end health check.",
-      "Kept its automation workflows and database running, and handed the system over with full documentation.",
+      "Maintained its automation workflows and database, and handled issues, fixes and security improvements.",
     ],
   },
   {
@@ -53,6 +45,7 @@ export const experience: ExperienceItem[] = [
     role: "Full-Stack & Automations Developer (Intern)",
     org: "Bai Group of Companies",
     location: "Cebu, Philippines · on-site",
+    shortScreenCount: 3,
     highlights: [
       "Lead two to three project teams of six engineers in total, from requirements and system design to release.",
       "Led the team building Jim's Franchise Loan, a custom loan CRM that replaced a spreadsheet, with 10 synced stages, a servicing calculator and per-account permissions.",
@@ -67,6 +60,7 @@ export const experience: ExperienceItem[] = [
     role: "AI Engineer (Speech Recognition)",
     org: "Cebuano Speech AI",
     location: "Cebu, Philippines",
+    shortScreenCount: 2,
     highlights: [
       "Trained a Cebuano speech recognition model that reaches a 4.15% word error rate and a 1.16% character error rate on 552 held-out samples, using beam search alone.",
       "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling and correcting them.",
