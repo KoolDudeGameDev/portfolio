@@ -377,7 +377,7 @@ export const work: WorkItem[] = [
       "Changes made in OneDrive appear in the hub within about 30 seconds, and deleted items can be restored",
       "Runs on Bai's server in Docker, with nightly backups",
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Microsoft Graph API", "Docker"],
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Microsoft Graph API", "Microsoft Entra ID", "Docker"],
   },
   {
     title: "Automation Training Series",
@@ -517,13 +517,13 @@ export const work: WorkItem[] = [
     problem:
       "Leads from the brokerage's website reached GoHighLevel through an edge function that existed only in the deployed environment, unversioned and unreviewed. Separately, a chat thread could be closed by a timer, a scheduled sweep or an admin at the same moment, with nothing deciding which one owned the close.",
     build:
-      "Brought the CRM sync into the repository as a reviewed Supabase Edge Function, and built the inquiry close-and-transcript pipeline behind it: tiered contact de-duplication, two independent exactly-once claims, and the schema and indexes underneath.",
+      "Brought the CRM sync into the repository as a reviewed Supabase Edge Function, and built the inquiry close-and-transcript pipeline behind it: tiered contact de-duplication, two independent atomic claims, and the schema and indexes underneath.",
     value:
       "Website inquiries reach the CRM matched to the right contact, and each transcript is delivered once, so the sales team is not working from duplicates or missing conversations.",
     results: [
       "Contact matching is tiered: an email match merges, a phone match merges only when the surname agrees, and a weaker match still creates the contact but tags it for review instead of silently combining two people",
       "A merge only fills blank fields, so an inbound lead can never overwrite good data already in the CRM",
-      "Two separate exactly-once claims, because they race on different things: one conditional update claims the close, another claims the transcript email, and a failed send releases its claim so a retry can still deliver",
+      "Two separate atomic claims, because they race on different things: one conditional update claims the close, another claims the transcript email, and a failed send releases its claim so a retry can still deliver",
       "A closed thread now records whether a timer or a person ended it, which was previously impossible to tell",
       "Added the two indexes the scheduled sweep and transcript build were missing, because Postgres does not index a foreign key on its own",
       "Backed by unit, integration and security tests, on the 90% coverage floor CI enforces for the contact path",

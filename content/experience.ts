@@ -50,9 +50,9 @@ export const experience: ExperienceItem[] = [
       "Lead two to three project teams of six engineers in total, from requirements and system design to release.",
       "Led the team building Jim's Franchise Loan, a custom loan CRM that replaced a spreadsheet, with 10 synced stages, a servicing calculator and per-account permissions.",
       "Led the team building Company Radar, a custom sales CRM that uses AI to find and score Australian companies hiring in the Philippines every week.",
+      "Lead developer of the Document Hub, a secure client portal for files kept in Bai's own OneDrive.",
       "Sole developer of the contractor Leave Application Platform: live leave credits, email sign-in and supervisor approval by email.",
-      "Architected the self-hosted automation platform for a 64-user CRM (19 pipelines, 191 workflows), with two-way sync to the project tracker.",
-      "Set up production monitoring: instant failure alerts, an hourly heartbeat check and backups at three levels.",
+      "Architected the self-hosted automation platform for a 64-user CRM (19 pipelines, 191 workflows), with two-way project sync, failure alerts, hourly heartbeat checks and three-level backups.",
     ],
   },
   {
@@ -63,7 +63,7 @@ export const experience: ExperienceItem[] = [
     shortScreenCount: 2,
     highlights: [
       "Trained a Cebuano speech recognition model that reaches a 4.15% word error rate and a 1.16% character error rate on 552 held-out samples, using beam search alone.",
-      "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling them, and wrote a conference paper on the results.",
+      "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling them, and wrote a research paper on the results.",
       "Now building voice AI agents: a Cebuano voice agent on this model, and a phone agent that answers business calls and updates GoHighLevel.",
     ],
   },
