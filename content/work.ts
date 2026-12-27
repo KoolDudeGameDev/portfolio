@@ -861,13 +861,6 @@ export const work: WorkItem[] = [
       "Now developing a Cebuano AI voice agent on this model: microphone, voice detection, speaker gate, speech recognition, then an LLM reply",
     ],
     tech: ["Python", "Wav2Vec2-XLSR", "KenLM", "Hugging Face"],
-    links: [
-      {
-        label: "Code",
-        href: "https://github.com/KoolDudeGameDev/bisaya-stt-module",
-        icon: "github",
-      },
-    ],
   },
   {
     title: "AI Labeling Loop",
@@ -888,17 +881,5 @@ export const work: WorkItem[] = [
       "Ran live user testing through a Cloudflare Tunnel deployment",
     ],
     tech: ["Django", "Python", "SQL", "Cloudflare Tunnel"],
-    links: [
-      {
-        label: "Demo",
-        href: "https://kooldudegamedev.github.io/qr-display/",
-        icon: "external",
-      },
-      {
-        label: "Code",
-        href: "https://github.com/KoolDudeGameDev/qr-display",
-        icon: "github",
-      },
-    ],
   },
 ];
