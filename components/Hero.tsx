@@ -75,7 +75,7 @@ export function Hero() {
             count: a grid strands an odd last figure against the left edge,
             wrapping centres whatever lands on the final row. */}
         <dl
-          className="rise mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8 border-t border-border pt-10 text-center md:mt-16 md:gap-x-16 lg:mt-[clamp(1rem,4svh,3rem)] lg:pt-[clamp(0.75rem,3svh,2rem)]"
+          className="rise mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8 border-t border-border pt-10 text-center md:mt-16 lg:gap-x-16 lg:mt-[clamp(1rem,4svh,3rem)] lg:pt-[clamp(0.75rem,3svh,2rem)]"
           style={rise(0.32)}
         >
           {stats.map((stat) => (

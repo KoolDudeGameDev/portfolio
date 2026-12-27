@@ -80,10 +80,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${instrumentSans.variable} ${fraunces.variable} antialiased`}
-      >
+    // The font variables belong on <html>: Tailwind defines --font-sans on :root, and a
+    // variable set lower down, on <body>, leaves it empty and the page in the system font.
+    <html lang="en" className={`${instrumentSans.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <body className="antialiased">
         {/* One fixed radial lift behind the whole page. Painted once, never
             animated, ignores pointers. */}
         <div aria-hidden className="veil" />

@@ -87,7 +87,7 @@ export function Navbar() {
           {site.name}
         </a>
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           <ul className="flex items-center gap-1 text-sm">
             {links.map((link) => (
               <li key={link.id}>
@@ -123,7 +123,7 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -143,7 +143,7 @@ export function Navbar() {
 
       {/* Mobile menu — its own floating card under the pill, not a band. */}
       {open && (
-        <div className="mx-auto mt-2 max-w-5xl rounded-2xl border border-border bg-bg/95 shadow-[0_10px_30px_-12px_rgba(24,20,16,0.28)] backdrop-blur-xl md:hidden">
+        <div className="mx-auto mt-2 max-w-5xl rounded-2xl border border-border bg-bg/95 shadow-[0_10px_30px_-12px_rgba(24,20,16,0.28)] backdrop-blur-xl lg:hidden">
           <ul className="flex flex-col gap-1 px-5 py-4 text-sm">
             {links.map((link) => (
               <li key={link.id}>

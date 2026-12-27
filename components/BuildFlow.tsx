@@ -56,7 +56,7 @@ export function BuildFlow() {
               </span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted">
+          <p className="max-w-lg text-sm leading-relaxed text-muted">
             Every custom build follows the same six steps. You agree the scope and
             price before work begins, and you own everything that is delivered.
           </p>

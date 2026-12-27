@@ -71,7 +71,7 @@ export function WorkCard({ item }: { item: WorkItem }) {
         <StatusBadge status={item.status} />
       </div>
 
-      <h3 className="mt-2 text-lg font-semibold md:text-xl lg:text-[clamp(1rem,2.4svh,1.25rem)]">
+      <h3 className="mt-2 text-lg font-semibold tracking-tight md:text-xl lg:text-[clamp(1rem,2.4svh,1.25rem)]">
         {item.title}
       </h3>
       <p className="fit-tiny mt-1 text-sm text-muted">{item.org}</p>

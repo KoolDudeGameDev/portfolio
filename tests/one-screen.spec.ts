@@ -6,6 +6,7 @@ import { hydrated, route } from "./paths";
  * at Kyle's monitor, a common laptop and the smallest size that still snaps.
  */
 for (const [width, height] of [
+  [1920, 1080],
   [1920, 880],
   [1440, 900],
   [1366, 650],

@@ -43,3 +43,20 @@ for (const id of ["about", "book", "faq", "contact"] as const) {
     await expect(page.locator(ACTIVE)).toHaveCount(0);
   });
 }
+
+test("nothing sticks out of the menu bar or wraps inside it, at any width", async ({ page }) => {
+  for (const width of [360, 768, 1023, 1024, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route());
+    const bad = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const nav = document.querySelector("header nav")!;
+      const edge = nav.getBoundingClientRect().right;
+      return [...nav.querySelectorAll("a, button")]
+        .map((el) => ({ el, box: el.getBoundingClientRect() }))
+        .filter(({ box }) => box.width > 0 && (box.right > edge || box.height > 42))
+        .map(({ el }) => el.textContent);
+    });
+    expect(bad, `at ${width}px`).toEqual([]);
+  }
+});

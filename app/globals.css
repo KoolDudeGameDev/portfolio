@@ -420,7 +420,7 @@ dd {
 /* Desktop only. A phone keeps normal scrolling: forcing a long section into one
    short screen would cut content off. Below 640px tall the same goes for
    laptops. Sizes inside each section use svh clamps so they fit rather than
-   overflow; tests/one-screen.spec.ts checks that at four window sizes.
+   overflow; tests/one-screen.spec.ts checks that at five window sizes.
 
    `proximity`, not `mandatory`, by Kyle's choice: the wheel moves the page at
    the visitor's own speed and it only settles when they stop near a section.

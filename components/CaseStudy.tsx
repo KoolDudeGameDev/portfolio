@@ -37,8 +37,6 @@ function Part({ label, children }: { label: string; children: ReactNode }) {
  * A case study as its own page, so it can be linked, shared and found. It reads
  * top to bottom in the site's order: why it matters, the figures, the work itself,
  * then problem, build and results, with the other screens and the next project last.
- *
- * `font-sans` is set here because the body does not pick up Instrument Sans.
  */
 export async function CaseStudy({ item, prev, next }: { item: WorkItem; prev: WorkItem; next: WorkItem }) {
   const shots = item.shots?.length ? item.shots : item.image ? [{ src: item.image, caption: "" }] : [];
@@ -47,7 +45,7 @@ export async function CaseStudy({ item, prev, next }: { item: WorkItem; prev: Wo
   const sizes = await Promise.all(shots.map((s) => sharp(`public/assets/${s.src}`).metadata()));
 
   return (
-    <article className="px-6 pt-28 pb-16 font-sans md:pt-32 md:pb-24">
+    <article className="px-6 pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-6xl">
         <a
           href={asset("/work/")}
