@@ -18,8 +18,8 @@ const controlClass =
   "inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70";
 
 /**
- * Full-screen viewer for a case study's images, opened from the case-study
- * gallery and from the Showcase tiles.
+ * Full-screen viewer for a case study's images, opened from the screens on a
+ * case-study page and from the Showcase tiles.
  *
  * Two states and no library: "fit" shows the whole image uncropped, and a click
  * switches to a larger fixed width inside a scrolling box, scrolled so the

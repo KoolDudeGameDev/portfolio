@@ -62,7 +62,7 @@ export const experience: ExperienceItem[] = [
     location: "Cebu, Philippines",
     shortScreenCount: 2,
     highlights: [
-      "Trained a Cebuano speech recognition model that reaches a 4.15% word error rate and a 1.16% character error rate on 552 held-out samples, using beam search alone.",
+      "Trained a Cebuano speech recognition model that reaches a 4.15% word error rate and a 1.16% character error rate on 552 clips from unseen speakers, using beam search alone.",
       "Built a dataset of 3,622 recordings in which no speaker appears in both the training and test data, with a Django app for labeling them, and wrote a research paper on the results.",
       "Now building voice AI agents: a Cebuano voice agent on this model, and a phone agent that answers business calls and updates GoHighLevel.",
     ],

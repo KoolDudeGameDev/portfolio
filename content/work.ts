@@ -4,8 +4,14 @@ import { asset } from "@/lib/site";
 export type WorkShot = {
   /** Filename under public/assets. */
   src: string;
-  /** What the reader is looking at. Shown under the image on the case-study page. */
+  /** What the reader is looking at. Shown beside the image on the case-study page. */
   caption: string;
+};
+
+/** One figure in the strip under a case study's title. */
+export type WorkMetric = {
+  value: string;
+  label: string;
 };
 
 export type WorkLink = {
@@ -40,6 +46,14 @@ export type WorkItem = {
    */
   value: string;
   results: string[];
+  /**
+   * Three or four figures this same entry already states in its text. Leave it out
+   * when there are not three worth leading with: an empty strip is better than a
+   * padded one, and nothing goes here that the write-up does not back up.
+   */
+  metrics?: WorkMetric[];
+  /** The search-result text: 160 characters at most, with the words people search for. */
+  description: string;
   tech: string[];
   image?: string; // path under /assets — the card thumbnail
   /** The case-study page gallery. Falls back to `image` when omitted. */
@@ -114,8 +128,15 @@ export const work: WorkItem[] = [
       "Every stage change, score edit and comment is recorded in the applicant's history, and follow-ups and mentions reach people by email",
       "Stages are matched to GoHighLevel by ID, so renaming one in the app never breaks the sync",
       "Sign-in uses an emailed code, with a 2-minute resend wait and a 10-minute expiry enforced on the server",
-      "Covered by automated tests, with the servicing calculator checked against saved reference results",
+      "The servicing calculator is checked against saved reference results",
     ],
+    metrics: [
+      { value: "10", label: "stages matched to the GoHighLevel pipeline" },
+      { value: "<500", label: "credit score declined automatically at intake" },
+      { value: "1", label: "record for staff and sales managers, in place of a spreadsheet" },
+    ],
+    description:
+      "Custom loan CRM built in Next.js and Supabase to replace a shared Google Sheet: 10 stages synced with GoHighLevel, a servicing calculator and full history.",
     tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "n8n", "GoHighLevel API"],
   },
   {
@@ -160,13 +181,20 @@ export const work: WorkItem[] = [
     value:
       "The sales team starts each week with a scored list of prospects instead of searching job boards by hand, which focuses its time on the companies most likely to need outsourcing.",
     results: [
+      "The sales team kept 50% of the new prospects it was shown in the two runs to December 7, up from 25% in October, after the search terms were reworked",
       "Runs automatically every Monday, and the team can start a run from the app at any time",
       "Testing showed most job-board results were recruitment agencies rather than employers, so suspected agencies go to a review queue and an administrator makes the final decision",
       "A competitor list and a Do Not Contact archive keep those companies out of every future run",
       "Search quota and AI spending are visible on one screen, and each has a cap",
       "Each company keeps its stage, next follow-up date, notes and files, and the list exports to CSV",
-      "Backed by more than 600 automated tests, including real browser flows",
     ],
+    metrics: [
+      { value: "50%", label: "of new prospects kept by the sales team, up from 25% in October" },
+      { value: "Weekly", label: "automatic run, every Monday" },
+      { value: "9", label: "stages in the sales pipeline" },
+    ],
+    description:
+      "Custom sales CRM with AI prospecting, built in Python and FastAPI: every week it finds and scores Australian companies hiring in the Philippines.",
     tech: ["Python", "FastAPI", "PostgreSQL", "Supabase", "Groq", "Claude API", "n8n", "Docker"],
   },
   {
@@ -222,7 +250,7 @@ export const work: WorkItem[] = [
     ],
     group: "Automation",
     category: "Automation",
-    status: "Active",
+    status: "Shipped",
     featured: true,
     problem:
       "An Australian finance brokerage relied on a fragile Google Apps Script setup. New opportunities did not become tasks, and updates bounced between systems as duplicates.",
@@ -231,12 +259,20 @@ export const work: WorkItem[] = [
     value:
       "Brokers and support staff work from accurate records in both systems without entering data twice, so opportunities are less likely to stall and client information stays with the right broker.",
     results: [
-      "Runs across 19 pipelines for a 64-user brokerage, with 191 workflows, 41 of them published, and 14.1K enrollments to date",
+      "Built for a 64-user GoHighLevel account with 19 pipelines and 191 workflows, 41 of them published, and 14.1K enrollments to date",
       "Converts more than 30 pipeline stages into tasks automatically",
       "Eliminated the echo loop behind the duplicate updates by checking each record's current state before writing to it",
       "Introduced follower-based broker routing that keeps each broker's client data confidential",
       "Led a six-person engineering team building on the platform, assigning builds, reviewing deliverables and setting the documentation standards",
     ],
+    metrics: [
+      { value: "30+", label: "pipeline stages turned into tasks automatically" },
+      { value: "64", label: "users in the GoHighLevel account" },
+      { value: "19", label: "pipelines in the account" },
+      { value: "191", label: "workflows in the account, 41 of them published" },
+    ],
+    description:
+      "Two-way GoHighLevel and Asana sync on n8n for a 64-user finance brokerage: 30+ stages become tasks, with confidential broker routing and no duplicates.",
     tech: ["n8n", "GoHighLevel v2 API", "Asana API", "Webhooks", "REST"],
   },
   {
@@ -266,7 +302,7 @@ export const work: WorkItem[] = [
     problem:
       "An ecommerce business pays its affiliates a commission on sales. Its finance team could not see what each order earned, what had been paid or what was still owed, and a previous team had left the system half-built.",
     build:
-      "Took over the system as its only engineer and cleaned up the codebase before building on it. Then built the commission and payout features: tracking per order, refund handling, a payout ledger and encrypted bank details. Alongside that, maintain its automation workflows and database, and handle issues, fixes and security improvements.",
+      "Took over the system as its only engineer and cleaned up the codebase before building on it. Then built the commission and payout features: tracking per order, refund handling, a payout ledger and encrypted bank details. Alongside that, maintained its automation workflows and database, and handled issues, fixes and security improvements.",
     value:
       "Finance can see what every order earned and what each affiliate is owed, with bank details protected and a record behind every payout.",
     results: [
@@ -277,6 +313,8 @@ export const work: WorkItem[] = [
       "A daily end-to-end health check reports on the live system every morning",
       "Handed over with documentation, runbooks and scripts for the next team",
     ],
+    description:
+      "Affiliate commission and payout system for an ecommerce business, built on Supabase and PostgreSQL: per-order tracking, refund holds and a payout ledger.",
     tech: ["Supabase", "PostgreSQL", "TypeScript", "JavaScript", "n8n", "REST APIs"],
   },
   {
@@ -322,6 +360,8 @@ export const work: WorkItem[] = [
       "Approval emails open a confirmation page instead of deciding on click, because mail scanners follow every link and would otherwise approve requests on their own",
       "HR data stays on the contractor sheet HR already runs, so there is no second system to keep in step",
     ],
+    description:
+      "Leave application system built on n8n and PostgreSQL: emailed sign-in codes, live leave credits and supervisor approval by email, with no new HR system.",
     tech: ["n8n", "PostgreSQL", "Google Sheets API", "SMTP"],
   },
   {
@@ -377,6 +417,13 @@ export const work: WorkItem[] = [
       "Changes made in OneDrive appear in the hub within about 30 seconds, and deleted items can be restored",
       "Runs on Bai's server in Docker, with nightly backups",
     ],
+    metrics: [
+      { value: "100 MB", label: "upload limit per file, sent straight to Microsoft" },
+      { value: "~30 s", label: "for a change in OneDrive to appear in the hub" },
+      { value: "10 min", label: "before a sign-in code expires" },
+    ],
+    description:
+      "Secure client portal built in Next.js and PostgreSQL on the Microsoft Graph API: clients browse and upload files that stay in the company's own OneDrive.",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Microsoft Graph API", "Microsoft Entra ID", "Docker"],
   },
   {
@@ -416,6 +463,8 @@ export const work: WorkItem[] = [
       "The debugging handbook draws on real failures: fixes left in draft, swallowed errors, test and production URLs confused, automations triggering each other, and matching on names instead of IDs",
       "Every part ends in a deliverable, and fixes are written up as runbook entries in one consistent format",
     ],
+    description:
+      "Six-part, hands-on training series that teaches new engineers to build GoHighLevel, n8n and Asana integrations without touching live client data.",
     tech: ["n8n", "GoHighLevel", "Asana API", "Technical Writing"],
   },
   {
@@ -442,6 +491,8 @@ export const work: WorkItem[] = [
       "Every workflow is tagged as production, internal or practice, and noisy internal workflows no longer store their successful runs, so the execution history holds what someone may actually need to read",
       "Opened the repository to the wider team with a contributing guide and a dev-branch model, so changes are reviewed before they reach the live instance",
     ],
+    description:
+      "Self-hosted n8n on a company-controlled VPS with Docker Compose, Traefik and PostgreSQL: workflows versioned in Git and three tiers of backups.",
     tech: ["Docker Compose", "Traefik", "Linux", "PostgreSQL", "n8n", "GitHub Actions"],
   },
   {
@@ -482,6 +533,8 @@ export const work: WorkItem[] = [
       "Watches every production workflow and itself, and a new workflow joins by pointing its error setting at the monitor",
       "Fire-drilled before go-live: a deliberately broken workflow alerted once, the repeat was muted, and the status lane reported all clear on the live instance",
     ],
+    description:
+      "n8n workflow monitoring and alerting: a Discord alert for each failed run, an hourly status post, and a mute that stops one failure from flooding the team.",
     tech: ["n8n", "n8n REST API", "Discord", "Python"],
   },
   {
@@ -528,6 +581,8 @@ export const work: WorkItem[] = [
       "Added the two indexes the scheduled sweep and transcript build were missing, because Postgres does not index a foreign key on its own",
       "Backed by unit, integration and security tests, on the 90% coverage floor CI enforces for the contact path",
     ],
+    description:
+      "Website lead sync to GoHighLevel with Supabase Edge Functions: tiered contact matching, safe merges and protection against duplicate chat transcripts.",
     tech: ["Supabase Edge Functions", "Deno", "TypeScript", "PostgreSQL", "GoHighLevel API", "Vitest"],
     links: [
       {
@@ -565,6 +620,13 @@ export const work: WorkItem[] = [
       "Delivered a phased cleanup roadmap and a company-wide Contact Management SOP",
       "Designed a weekly data-quality digest that reviews every CRM contact each Monday and emails the team the records that are flagged, untagged or unowned, so the data stays clean",
     ],
+    metrics: [
+      { value: "4,000+", label: "contacts audited" },
+      { value: "20+", label: "source sheets consolidated" },
+      { value: "1,900+", label: "de-duplicated records in the master list" },
+    ],
+    description:
+      "Python and pandas pipeline that merged 20+ spreadsheets and CRM exports into one import-ready GoHighLevel contact list of 1,900+ de-duplicated records.",
     tech: ["Python", "pandas", "GoHighLevel", "Data Modeling"],
   },
   {
@@ -592,6 +654,8 @@ export const work: WorkItem[] = [
       "Sign-in over WhatsApp, with email still available as a fallback",
       "Reused the platform's existing WhatsApp provider instead of adding a new vendor",
     ],
+    description:
+      "WhatsApp one-time code login added to Supabase Auth as a second sign-in option, reusing the existing WhatsApp provider, with email still available.",
     tech: ["Supabase Auth", "WhatsApp API", "PostgreSQL", "TypeScript"],
   },
   {
@@ -619,6 +683,8 @@ export const work: WorkItem[] = [
       "Per-broker Reply-To routing that preserves SPF, DKIM and DMARC alignment",
       "No manual triage: every scan is routed and greeted automatically",
     ],
+    description:
+      "n8n lead-capture flow that turns a business card QR scan into a GoHighLevel contact, assigns the broker and sends a welcome email from a verified sender.",
     tech: ["n8n", "GoHighLevel", "Email Deliverability", "DNS"],
   },
   {
@@ -653,6 +719,8 @@ export const work: WorkItem[] = [
       "Responds 400 when retrying will not help, 200 when the record already exists, and 201 when something was created",
       "Contains no client data or credentials: every secret is an environment reference",
     ],
+    description:
+      "Open-source n8n webhook workflow that prevents duplicate records when senders retry, using a SHA-256 idempotency key and a unique database index.",
     tech: ["n8n", "Webhooks", "SHA-256", "Supabase"],
     links: [
       {
@@ -704,6 +772,8 @@ export const work: WorkItem[] = [
       "Enrichment: a dead site fails its own row rather than the batch, and the model may answer unknown, because a visible blank is better than a guess later mistaken for research",
       "Built from real problems: the Git backup exists because a hosted n8n plan ended and took its database with it",
     ],
+    description:
+      "Three open-source n8n workflows: an endpoint health check with one digest, a nightly workflow backup to Git, and AI company enrichment into a sheet.",
     tech: ["n8n", "Scheduling", "GitHub API", "Gemini", "Uptime Monitoring"],
     links: [
       {
@@ -745,6 +815,8 @@ export const work: WorkItem[] = [
       "When the knowledge base has no answer, the agent responds ESCALATE and the email is labeled for a person instead of being guessed at",
       "The document lane and the question lane share one embedding model, because mixing two makes retrieval return confident nonsense",
     ],
+    description:
+      "Open-source n8n RAG workflow that drafts Gmail replies from a company's own documents with Qdrant and Gemini. A person reviews and sends every reply.",
     tech: ["n8n", "RAG", "Qdrant", "Gemini", "Gmail"],
     links: [
       {
@@ -786,6 +858,8 @@ export const work: WorkItem[] = [
       "A SHA-256 of vendor, invoice number and amount means the same PDF forwarded twice is recognized rather than queued again",
       "With no answer within two days, the invoice returns to the queue, so a missed email never silently rejects it",
     ],
+    description:
+      "Open-source n8n invoice approval workflow: reads PDF invoices with Gemini, recognizes duplicates and sends each invoice for approval, one at a time.",
     tech: ["n8n", "Gemini", "Google Sheets", "Gmail", "SHA-256"],
     links: [
       {
@@ -836,6 +910,8 @@ export const work: WorkItem[] = [
       "Reconciled three-way migration conflicts between feature branches, so the shared database could migrate cleanly again",
       "Fixed an ASGI startup ordering bug that broke the WebSocket dashboard, and derived the socket URL from configuration instead of a hard-coded host",
     ],
+    description:
+      "Audit logging and production hardening for a Django and Next.js learning platform: access logs, log retention, throttled referral codes and portable deployment.",
     tech: ["Django", "DRF", "PostgreSQL", "Next.js", "TypeScript", "Railway"],
   },
 
@@ -855,11 +931,19 @@ export const work: WorkItem[] = [
     value:
       "Provides a working foundation for voice products in a language with very little existing tooling, including the Cebuano AI voice agent now in development.",
     results: [
-      "Reached a 4.15% word error rate and a 1.16% character error rate on 552 held-out samples, using beam search with no language model, so the figure depends only on the acoustic model",
+      "Reached a 4.15% word error rate and a 1.16% character error rate on 552 clips from unseen speakers, using beam search with no language model, so the figure depends only on the acoustic model",
       "3,622 utterances from 22 speakers (1.72 hours), split on clean audio before augmentation so every augmented clip inherits its source clip's split and cannot leak across it",
       "Found a test-set leakage in my own KenLM evaluation after the fact. The decoder is being rebuilt, and no language-model figures are quoted until it is sound",
       "Now developing a Cebuano AI voice agent on this model: microphone, voice detection, speaker gate, speech recognition, then an LLM reply",
     ],
+    metrics: [
+      { value: "4.15%", label: "word error rate, with no language model" },
+      { value: "1.16%", label: "character error rate" },
+      { value: "552", label: "test clips, from unseen speakers" },
+      { value: "3,622", label: "utterances in the dataset, from 22 speakers" },
+    ],
+    description:
+      "Cebuano speech recognition model trained with Wav2Vec2-XLSR and Hugging Face: 4.15% word error rate on 552 clips from unseen speakers.",
     tech: ["Python", "Wav2Vec2-XLSR", "KenLM", "Hugging Face"],
   },
   {
@@ -880,6 +964,8 @@ export const work: WorkItem[] = [
       "Unified the full labeling workflow into one deployed app",
       "Ran live user testing through a Cloudflare Tunnel deployment",
     ],
+    description:
+      "Django app for labeling speech data: upload, transcribe, correct and export audio in one workflow, built for a speech recognition dataset.",
     tech: ["Django", "Python", "SQL", "Cloudflare Tunnel"],
   },
 ];
