@@ -1,18 +1,18 @@
-# Kyle Gregory Ibo — Portfolio
+# Kyle Gregory Ibo
 
-Personal portfolio site for **Kyle Gregory Ibo**, Systems & Automation Engineer.
-A fast, statically-exported [Next.js](https://nextjs.org) site with a client-first
-landing page, built with TypeScript and Tailwind CSS and deployed to GitHub Pages.
+**I build the systems that make a business run itself.**
 
-🔗 **Live:** https://kooldudegamedev.github.io/portfolio
+Full-stack and automations developer in Cebu, Philippines. I build custom CRMs, web apps and workflow automation for clients internationally, with a focus on Australia and the US. I take projects from requirements and system design through deployment, monitoring and handover.
+
+This is the code for my portfolio: **https://kooldudegamedev.github.io/portfolio/**
 
 ## Tech stack
 
 - **Next.js** (App Router) with `output: 'export'` — ships 100% static HTML/CSS/JS
 - **TypeScript**
 - **Tailwind CSS v4** (CSS-first `@theme` tokens)
-- **next-themes** — cream editorial theme (default) with a light/dark toggle
-- Self-hosted fonts via `next/font` (Inter + Fraunces); inline SVG icons (no icon CDN)
+- **next-themes** — monochrome editorial theme, light by default, with a dark mode toggle
+- Self-hosted fonts via `next/font` (Instrument Sans + Fraunces); inline SVG icons (no icon CDN)
 
 ## Project structure
 
